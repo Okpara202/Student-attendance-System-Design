@@ -1,84 +1,255 @@
-# Students Attendance System
+# Upgraded Students Attendance System
+
+## Table of Contents
+
+- [Problem Domain Description](#problem-domain-description)
+- [Class Diagram](#class-diagram)
+- [Four Pillars of OOP](#four-pillars-of-oop)
+- [Code Implementation](#code-implementation)
+- [Code Execution Output](#code-execution-output)
 
 ---
 
-## **Table of Contents**
+## Problem Domain Description
 
-1. [Problem Domain Description](#problem-domain-description)
-2. [Class Diagram](#class-diagram)
-3. [Code Implementation](#code-implementation)
-4. [Code Execution output](#code-execution-output)
+**Title:** Students Attendance System
 
----
+**Description:**
+The Student Attendance System is designed to efficiently manage and track
+the attendance of students. It has been updated now using the four core
+pillars of Object-Oriented Programming namely:
+**Encapsulation**, **Abstraction**, **Inheritance**, and **Polymorphism**.
 
-## **Problem Domain Description**
+The system comprises three classes:
 
-**Title** : Students Attendance System
+- **`Student`** — Represents individual students with private fields for ID,
+  name, and attendance records, all protected through getters.
 
-**Description** : The Student Attendance System is designed to efficiently manage and track the attendance of students. It comprises of two main classes: Student, which represents individual students with unique IDs, names, and attendance records; and AttendanceSystem, which manages a collection of students and their attendance data. This system allows for adding students, marking their attendance, and retrieving attendance records. Additionally, it includes static attributes and methods to maintain overall student count and system version information.
+- **`PrefectStudent`** — A subclass of `Student` that represents students
+  with leadership roles. It overrides the `getSummary()` method to
+  demonstrate polymorphism.
 
----
-
-## **Class Diagram**
-
-[Click this statement to view IN LUCID CHART a UML class diagram showing the Students Attendance System](https://lucid.app/lucidchart/554ccfad-db86-4b76-8630-74a91ea89596/edit?view_items=gpPJDqJcj678&invitationId=inv_96219b0c-ecb8-4435-bd66-f74b06de7813)
-
-Below is an IMAGE of what the above UML class diagram looks like
-
-![UML class diagram showing a Student class and an administrator class](img/UML%20Class%20Diagram.png)
+- **`AttendanceSystem`** — Manages a collection of students using a private
+  internal array, exposing only the methods needed to add students,
+  mark attendance, and retrieve records.
 
 ---
 
-## **Code Implementation**
+## Class Diagram
 
-The source code file for the Students Attendance System is located in the index.js file of this repo.
+[Click here to view the UML Class Diagram on Lucidchart](https://lucid.app/lucidchart/554ccfad-db86-4b76-8630-74a91ea89596/edit?invitationId=inv_96219b0c-ecb8-4435-bd66-f74b06de7813)
 
-### **Set Up Steps**
+Below is an image of what the UML class diagram looks like:
 
-1. Clone this repo
+![UML class diagram showing Student, PrefectStudent, and AttendanceSystem classes](./img//Screenshot_12-4-2026_151937_lucid.app.jpeg)
 
-   ```bash
-   git clone https://github.com/Okpara202/student-attendance-system-uml-.git
-   ```
+**Changes from Week 4 diagram:**
 
-2. Navigate to index.js and there you will see the source code
-
-3. Run the source code on your terminal
-
-   ```bash
-   node index.js
-   ```
-
-4. You can also run it on your browser console
+- Private attributes are now marked with a `-` prefix
+- Getters are listed as methods (`get id()`, `get name()`, etc.)
+- New `PrefectStudent` subclass added with an inheritance arrow pointing to `Student`
+- Overridden `getSummary()` method is marked in `PrefectStudent`
 
 ---
 
-## **Code Execution Output**
+## Four Pillars of OOP
 
-1. **Creating instances of students from the Student class**
+| Pillar            | Where It Appears in the Code                                                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Encapsulation** | `#id`, `#name`, `#attendance` in `Student`; `#students` in `AttendanceSystem`; `#role` in `PrefectStudent` — all private, accessed only through getters |
+| **Abstraction**   | `#recordAttendance()` and `#findStudent()` are private helper methods — internal logic is hidden from the caller                                        |
+| **Inheritance**   | `PrefectStudent extends Student` — inherits all of `Student`'s behaviour and adds its own `#role` field on top                                          |
+| **Polymorphism**  | `getSummary()` is overridden in `PrefectStudent` — same method name, different output depending on the object type                                      |
 
-   ![creating Instances of students in the school or class](img/students.png)
+### Polymorphism Example
 
-2. **Adding / Linking the students to the Students Attendance System**
+```js
+const student1 = new Student(1, "Favour Okpara");
+const student3 = new PrefectStudent(3, "Chidi Okafor", "Head Boy");
 
-   ![Adding / Linking the students to the Students Attendance System](img/succesful%20add%20student.png)
+// Same method name — different output
+console.log(student1.getSummary());
+// Student: Favour Okpara | ID: 1 | Records: 2
 
-3. **Mark attendance for the students**
+console.log(student3.getSummary());
+// [PREFECT - Head Boy] Student: Chidi Okafor | ID: 3 | Records: 2
+```
 
-   ![Mark attendance for the students](img/real%20mark%20attendace.png)
+---
 
-4. **View Student's attendance**
+## Code Implementation
 
-   ![View student's attendance](img/viewAttendance.png)
+The source code is located in the `index.js` file of this repository.
 
-5. **Scenario for when the student doesnt exist in our database**
+### Set Up Steps
 
-   ![Scenario for when the student doesnt exist in our database](img/Wrong%20input.png)
+**1. Clone this repo**
 
-If you would like to see more code execution outputs, navigate to the img file in this repo.
+```bash
+git clone https://github.com/Okpara202/Student-attendance-System-Design.git
+```
 
-<div style="text-align: center;">
+**2. Run the source code**
 
-### **THANK YOU**
+In your terminal:
 
-</div>
+```bash
+node index.js
+```
+
+You can also paste the code directly into your browser console.
+
+---
+
+## Code Execution
+
+Examples of usage cases have been provided below and also in the code. Feel free to further
+test the code using the following guidelines.
+
+---
+
+### 1. Create students
+
+```js
+// Regular students
+const student1 = new Student(1, "Favour Okpara");
+const student2 = new Student(2, "Ezinne Edmund");
+
+// Prefect student — takes a third argument for their role
+const student3 = new PrefectStudent(3, "Chidi Okafor", "Head Boy");
+```
+
+---
+
+### 2. Set up the system and add students
+
+```js
+const attend = new AttendanceSystem();
+
+attend.addStudent(student1);
+attend.addStudent(student2);
+attend.addStudent(student3);
+```
+
+**Output:**
+
+```
+Student "Favour Okpara" successfully added.
+Student "Ezinne Edmund" successfully added.
+Student "Chidi Okafor" successfully added.
+```
+
+---
+
+### 3. Mark attendance
+
+Pass in the student's ID, the date, and either `"Present"` or `"Absent"`.
+
+```js
+attend.markAttendance(1, "10/10/2024", "Present");
+attend.markAttendance(1, "11/10/2024", "Absent");
+
+attend.markAttendance(2, "10/10/2024", "Present");
+attend.markAttendance(2, "11/10/2024", "Present");
+
+attend.markAttendance(3, "10/10/2024", "Present");
+attend.markAttendance(3, "11/10/2024", "Present");
+```
+
+---
+
+### 4. View a student's attendance record
+
+```js
+attend.getStudentAttendance(1);
+attend.getStudentAttendance(2);
+attend.getStudentAttendance(3);
+```
+
+**Output:**
+
+```
+Attendance for Favour Okpara:
+[
+  { date: '10/10/2024', status: 'Present' },
+  { date: '11/10/2024', status: 'Absent' }
+]
+
+Attendance for Ezinne Edmund:
+[
+  { date: '10/10/2024', status: 'Present' },
+  { date: '11/10/2024', status: 'Present' }
+]
+
+Attendance for Chidi Okafor:
+[
+  { date: '10/10/2024', status: 'Present' },
+  { date: '11/10/2024', status: 'Present' }
+]
+```
+
+---
+
+### 5. Look up a student that doesn't exist
+
+```js
+attend.getStudentAttendance(99);
+```
+
+**Output:**
+
+```
+Student with ID 99 doesn't exist.
+```
+
+---
+
+### 6. Print summaries for all students (Polymorphism demo)
+
+The same `getSummary()` method produces different output depending on
+whether the student is a regular `Student` or a `PrefectStudent`.
+
+```js
+attend.printAllSummaries();
+```
+
+**Output:**
+
+```
+── Student Summaries ──
+Student: Favour Okpara | ID: 1 | Records: 2
+Student: Ezinne Edmund | ID: 2 | Records: 2
+[PREFECT - Head Boy] Student: Chidi Okafor | ID: 3 | Records: 2
+```
+
+---
+
+### 7. Check total number of students created
+
+```js
+Student.getStudentCount();
+```
+
+**Output:**
+
+```
+Total Students: 3
+```
+
+---
+
+### 8. Check the system version
+
+```js
+AttendanceSystem.getSystemVersion();
+```
+
+**Output:**
+
+```
+System Version: 2.0
+```
+
+---
+
+## THANK YOU

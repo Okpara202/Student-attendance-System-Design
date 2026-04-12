@@ -44,13 +44,9 @@ class Student {
     return this.#attendance;
   }
 
-  // getSummary() will be OVERRIDDEN by subclasses (Polymorphism)
+  // getSummary() will be OVERRIDDEN by subclass(Polymorphism)
   getSummary() {
-    return {
-      student: this.#name,
-      id: this.#id,
-      attendanceCount: this.#attendance.length,
-    };
+    return `Student: ${this.#name} | ID: ${this.#id} | Records: ${this.#attendance.length}`;
   }
 
   static getStudentCount() {
@@ -58,7 +54,7 @@ class Student {
   }
 }
 
-// Inheritance: PrefectStudent extends Student, meaning it automatically gets all of Student's methods and fields and It just adds its own extra stuff on top.
+// Inheritance: PrefectStudent extends Student automatically gets all of Student's methods and fields and It just adds its own extra stuff on top.
 
 class PrefectStudent extends Student {
   // private field
@@ -73,8 +69,7 @@ class PrefectStudent extends Student {
     return this.#role;
   }
 
-  // This overrides the getSummary() method from the Student class to show Polymorphism
-  // Same method name, but different behaviour for a PrefectStudent.
+  // Polymorphism - Same method name, but different behaviour for a PrefectStudent.
 
   getSummary() {
     return `[PREFECT - ${this.#role}] ${super.getSummary()}`;
@@ -144,7 +139,7 @@ class AttendanceSystem {
 
 //Example use cases
 
-// Regular students (uses base Student class)
+// Regular students (uses normal Student class)
 const student1 = new Student(1, "Favour Okpara");
 const student2 = new Student(2, "Ezinne Edmund");
 
